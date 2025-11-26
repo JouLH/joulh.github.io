@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Vista adaptable para dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joel Luna Herrera | Ingeniero en Computación</title>
+
+    <!-- Enlace a iconos (FontAwesome) para usar en redes sociales y habilidades -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <style>
+        /* --- VARIABLES DE COLORES (PALETA EXTRAÍDA) --- */
+        :root {
+            /* Color más oscuro: Textos, Footer, Detalles fuertes */
+            --color-dark: #005954;
+            /* Color primario: Botones, Barras de navegación */
+            --color-primary: #338b85;
+            /* Color secundario: Tarjetas, Fondos de sección alternos */
+            --color-secondary: #5dc1b9;
+            /* Color acento suave: Bordes, Hover */
+            --color-accent: #9ce0db;
+            /* Color de fondo principal: El tono más claro */
+            --color-bg: #d5ffff;
+            /* Blanco puro para contrastes */
+            --color-white: #ffffff;
+        }
+
+        /* --- RESET Y ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Asegura que el padding no aumente el tamaño total */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía moderna y limpia */
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        /* Scroll suave para la navegación */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            background-color: var(--color-dark);
+            padding: 1rem 5%;
+            position: fixed; /* Fijo en la parte superior */
+            width: 100%;
+            top: 0;
+            z-index: 1000; /* Asegura que esté sobre todo */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--color-white);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-white);
+        }
+
+        /* --- SECCIÓN HERO (PRESENTACIÓN) --- */
+        .hero {
+            height: 100vh; /* Ocupa toda la altura de la pantalla */
+            background: linear-gradient(135deg, var(--color-dark), var(--color-primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            padding-top: 60px; /* Compensación por el header fijo */
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .profile-img-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 4px solid var(--color-accent);
+            overflow: hidden;
+            background-color: var(--color-secondary); /* Color de fondo si no hay foto */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Icono temporal por si no cargas la foto inmediatamente */
+        .profile-placeholder {
+            font-size: 80px;
+            color: var(--color-white);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--color-secondary);
+            color: var(--color-dark);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s, background-color 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: var(--color-accent);
+            transform: translateY(-3px);
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--color-secondary);
+            color: var(--color-secondary);
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-secondary);
+            color: var(--color-dark);
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 60px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            color: var(--color-dark);
+            position: relative;
+        }
+
+        /* Línea decorativa bajo el título */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- INTERESES --- */
+        .interests-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .interest-card {
+            background-color: var(--color-white);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border-top: 4px solid var(--color-primary);
+        }
+
+        .interest-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .interest-card i {
+            font-size: 2.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 15px;
+        }
+
+        /* --- HABILIDADES (SKILLS) --- */
+        .skills-section {
+            background-color: var(--color-white); /* Fondo blanco para contraste */
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category h3 {
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 5px;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .skill-list li i {
+            color: var(--color-dark);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* --- PROYECTOS --- */
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Estilo de la tarjeta (Card) */
+        .project-card {
+            background-color: var(--color-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer; /* Indica que es clicable */
+            text-decoration: none; /* Quita subrayado de enlace */
+            color: inherit;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: scale(1.03); /* Efecto zoom leve al pasar mouse */
+        }
+
+        .project-img {
+            height: 180px;
+            background-color: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 3rem;
+        }
+
+        .project-info {
+            padding: 20px;
+            flex-grow: 1; /* Ocupa el espacio restante */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-info h3 {
+            color: var(--color-dark);
+            margin-bottom: 10px;
+        }
+
+        .project-tags {
+            margin-top: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: var(--color-dark);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        /* --- CURRÍCULUM (CV) --- */
+        .cv-section {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            text-align: center;
+        }
+
+        .cv-section .section-title {
+            color: var(--color-white);
+        }
+
+        .cv-section .section-title::after {
+            background-color: var(--color-accent);
+        }
+
+        .cv-preview {
+            background-color: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-align: left;
+            border: 1px solid var(--color-accent);
+        }
+
+        .cv-preview h4 {
+            color: var(--color-accent);
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+        
+        .cv-preview h4:first-child {
+            margin-top: 0;
+        }
+
+        .cv-download-btn {
+            background-color: var(--color-white);
+            color: var(--color-dark);
+            font-size: 1.2rem;
+            padding: 15px 40px;
+        }
+
+        .cv-download-btn:hover {
+            background-color: var(--color-bg);
+            color: var(--color-primary);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: 40px 10%;
+            text-align: center;
+        }
+
+        .footer-content h3 {
+            margin-bottom: 20px;
+        }
+
+        .socials {
+            margin-bottom: 20px;
+        }
+
+        .socials a {
+            color: var(--color-accent);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .socials a:hover {
+            color: var(--color-white);
+        }
+
+        /* --- RESPONSIVE (MÓVIL) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Menú hamburguesa sería ideal aquí, simplificado para este ejemplo */
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .project-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<!-- 
+    El atributo oncontextmenu="return false" es la primera capa de bloqueo 
+    para el clic derecho 
+-->
+<body oncontextmenu="return false">
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Joel Luna</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#intereses">Intereses</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#cv">CV</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN INICIO / HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <!-- Espacio para tu foto -->
+            <div class="profile-img-container">
+                <img src="mi_imagen.png" alt="Joel Luna" class="profile-img"> 
+            </div>
+            
+            <h1>Joel Luna Herrera</h1>
+            <h2>Ingeniero en Computación</h2>
+            
+            <p>
+                Especialista en redes, infraestructura TI y virtualización. 
+                Competente en configuración de equipos Cisco, seguridad de red y optimización de sistemas.
+            </p>
+            
+            <div class="cta-buttons">
+                <a href="#proyectos" class="btn">Ver Proyectos</a>
+                <a href="#contact" class="btn btn-outline">Contactar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN INTERESES -->
+    <section id="intereses">
+        <h2 class="section-title">Intereses</h2>
+        <div class="interests-container">
+            <!-- Interés 1 -->
+            <div class="interest-card">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3>Redes e Infraestructura</h3>
+                <p>Pasión por el diseño de topologías seguras, administración de VLANs y optimización de tráfico.</p>
+            </div>
+            <!-- Interés 2 -->
+            <div class="interest-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Ciberseguridad</h3>
+                <p>Interés profesional en seguridad de redes, ACLs y protección de activos digitales.</p>
+            </div>
+            <!-- Interés 3 -->
+            <div class="interest-card">
+                <i class="fa-solid fa-server"></i>
+                <h3>Virtualización</h3>
+                <p>Gestión de entornos virtuales con VMware y simulación de escenarios complejos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN HABILIDADES TÉCNICAS -->
+    <section id="habilidades" class="skills-section">
+        <h2 class="section-title">Habilidades Técnicas</h2>
+        <div class="skills-grid">
+            
+            <!-- Columna Redes -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-globe"></i> Redes</h3>
+                <ul class="skill-list">
+                    <li><i class="fa-solid fa-check"></i> Cisco IOS / Configuración</li>
+                    <li><i class="fa-solid fa-check"></i> VLANs / Subneteo</li>
+                    <li><i class="fa-solid fa-check"></i> Enrutamiento (OSPF, EIGRP, Estático)</li>
+                    <li><i class="fa-solid fa-check"></i> ACLs / NAT</li>
+                    <li><i class="fa-solid fa-check"></i> Telefonía VoIP</li>
+                </ul>
+            </div>
+
+            <!-- Columna Sistemas -->
+            <div class="skill-category">
+                <h3><i class="fa-brands fa-windows"></i> Sistemas & SO</h3>
+                <ul class="skill-list">
+                    <li><i class="fa-solid fa-check"></i> Windows Server (Active Directory, DNS)</li>
+                    <li><i class="fa-solid fa-check"></i> VMware / VirtualBox</li>
+                    <li><i class="fa-solid fa-check"></i> Linux (Básico/Intermedio)</li>
+                    <li><i class="fa-solid fa-check"></i> Soporte Hardware/Software</li>
+                </ul>
+            </div>
+
+            <!-- Columna Herramientas -->
+            <div class="skill-category">
+                <h3><i class="fa-solid fa-screwdriver-wrench"></i> Herramientas</h3>
+                <ul class="skill-list">
+                    <li><i class="fa-solid fa-check"></i> GNS3</li>
+                    <li><i class="fa-solid fa-check"></i> Cisco Packet Tracer</li>
+                    <li><i class="fa-solid fa-check"></i> Git / GitHub</li>
+                    <li><i class="fa-solid fa-check"></i> Office 365</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN PROYECTOS -->
+    <section id="proyectos">
+        <h2 class="section-title">Proyectos Realizados</h2>
+        <div class="projects-container">
+            
+            <!-- TARJETA PROYECTO 1 -->
+            <!-- El <a> envuelve toda la tarjeta para hacerla clicable -->
+            <a href="projects/topologia_gns3.html" class="project-card">
+                <div class="project-img">
+                    <!-- Icono o imagen del proyecto -->
+                    <i class="fa-solid fa-diagram-project"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Diseño de Topologías en GNS3</h3>
+                    <p>Implementación de redes complejas utilizando enrutamiento dinámico OSPF y EIGRP para asegurar redundancia y eficiencia.</p>
+                    <div class="project-tags">
+                        <span class="tag">GNS3</span>
+                        <span class="tag">OSPF</span>
+                        <span class="tag">Redes</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA PROYECTO 2 -->
+            <a href="projects/red_empresarial.html" class="project-card">
+                <div class="project-img">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Red Empresarial Packet Tracer</h3>
+                    <p>Simulación completa de una red corporativa integrando VLANs para segmentación, servidor DHCP, NAT y listas de control de acceso.</p>
+                    <div class="project-tags">
+                        <span class="tag">Cisco</span>
+                        <span class="tag">Seguridad</span>
+                        <span class="tag">VLAN</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- TARJETA PROYECTO 3 (Ejemplo de extensibilidad) -->
+            <a href="#" class="project-card">
+                <div class="project-img">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Administración Windows Server</h3>
+                    <p>Despliegue de Active Directory y configuración de políticas de grupo (GPO) para la gestión centralizada de usuarios.</p>
+                    <div class="project-tags">
+                        <span class="tag">WinServer</span>
+                        <span class="tag">AD</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- SECCIÓN CURRÍCULUM -->
+    <section id="cv" class="cv-section">
+        <h2 class="section-title">Currículum Vitae</h2>
+        <p style="margin-bottom: 20px;">Un resumen de mi trayectoria profesional y académica.</p>
+        
+        <div class="cv-preview">
+            <h4><i class="fa-solid fa-briefcase"></i> Experiencia Reciente</h4>
+            <p><strong>Becario Soporte Técnico | e-Bitware (2025)</strong><br>
+            Instalación y administración de servicios de red en Windows Server. Resolución de incidencias de hardware y software.</p>
+            <br>
+            <p><strong>Soporte y Redes | UAM Azcapotzalco (2024)</strong><br>
+            Administración de VLANs y segmentación de red. Gestión de entornos VMware.</p>
+
+            <h4><i class="fa-solid fa-graduation-cap"></i> Educación</h4>
+            <p><strong>Ingeniería en Computación (2020-2025)</strong><br>
+            Universidad Autónoma Metropolitana, Azcapotzalco.</p>
+            
+            <h4><i class="fa-solid fa-certificate"></i> Certificaciones</h4>
+            <p>Cisco Networking Basics & Networking Devices.</p>
+        </div>
+
+        <!-- Botón de descarga -->
+        <a href="Joel_Luna_Herrera_cv.pdf" download class="btn cv-download-btn">
+            <i class="fa-solid fa-file-pdf"></i> Descargar CV Completo
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h3>Joel Luna Herrera</h3>
+            <p>Ingeniero en Computación | Redes & Infraestructura</p>
+            <br>
+            <p><i class="fa-solid fa-envelope"></i> luna.joel3m@gmail.com</p>
+            <p><i class="fa-solid fa-phone"></i> +52 776 102 5889</p>
+            
+            <div class="socials" style="margin-top: 20px;">
+                <a href="https://linkedin.com/in/joel-luna-110273249" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/joulh" target="_blank"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Joel Luna. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Actualizar año en el footer automáticamente
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. SEGURIDAD: Bloqueo de inspección de código
+        
+        // Deshabilitar Clic Derecho (Menú Contextual)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            // Opcional: Mostrar alerta personalizada
+            // alert('Función deshabilitada por seguridad.');
+        });
+
+        // Deshabilitar Combinaciones de Teclas
+        document.onkeydown = function(e) {
+            // Código de la tecla F12
+            if(e.keyCode == 123) {
+                return false;
+            }
+            
+            // Combinaciones con CTRL + SHIFT
+            if(e.ctrlKey && e.shiftKey) {
+                // 'I' para Inspeccionar
+                if(e.keyCode == 'I'.charCodeAt(0)) {
+                    return false;
+                }
+                // 'C' para Inspeccionar Elemento
+                if(e.keyCode == 'C'.charCodeAt(0)) {
+                    return false;
+                }
+                // 'J' para la Consola
+                if(e.keyCode == 'J'.charCodeAt(0)) {
+                    return false;
+                }
+            }
+
+            // Combinación CTRL + U (Ver código fuente)
+            if(e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) {
+                return false;
+            }
+        }
+
+        // 3. Smooth Scrolling (opcional para navegadores antiguos)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
